@@ -330,7 +330,7 @@
    - Verify path in service file matches actual location:
      ```bash
      which python3
-     # Example: /home/lawiak/enviroplus-python/enviroplus_venv/bin/python3
+     # Example: /home/<USERNAME>/enviroplus-python/enviroplus_venv/bin/python3
      ```
 
    **Permission denied**

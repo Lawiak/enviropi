@@ -7,8 +7,8 @@ A Raspberry Pi-based environmental monitoring system that measures temperature a
 The system consists of two main components:
 
 ### 1. Enviropi (Sensor Pi - Raspberry Pi Zero)
-- **IP**: `enviropi.speedport.ip`
-- **User**: `lawiak`
+- **Hostname**: `<ENVIROPI_HOSTNAME>` (e.g., `enviropi.local`)
+- **User**: `<USERNAME>` (the non-root user running the services)
 - **Hardware**: Raspberry Pi Zero with Enviropi Board (BME280 sensor + ST7735 LCD)
 - **Functions**:
   - Reads temperature and humidity from BME280 sensor
@@ -18,8 +18,8 @@ The system consists of two main components:
   - Runs two systemd services for continuous monitoring
 
 ### 2. Data Storage Pi (Raspberry Pi)
-- **IP**: `pitop.speedport.ip`
-- **User**: `pi`
+- **Hostname**: `<STORAGE_HOSTNAME>` (e.g., `storage.local`)
+- **User**: `pi` (default Raspberry Pi user)
 - **Services** (Docker-based):
   - Prometheus: Time-series database for storing metrics
   - Grafana: Visualization and dashboard platform
@@ -59,7 +59,7 @@ The system uses a multi-stage temperature reading process:
 ### Key Scripts
 
 #### `basement_monitor.py`
-- **Location**: `/home/lawiak/basement_monitor.py`
+- **Location**: `/home/<USERNAME>/basement_monitor.py`
 - **Service**: `basement-monitor.service`
 - **Port**: None (local display only)
 - **Functionality**:
@@ -70,7 +70,7 @@ The system uses a multi-stage temperature reading process:
   - Applies temperature compensation and calibration
 
 #### `enviro_prometheus_exporter.py`
-- **Location**: `/home/lawiak/enviro_prometheus_exporter.py`
+- **Location**: `/home/<USERNAME>/enviro_prometheus_exporter.py`
 - **Service**: `enviro-prometheus-exporter.service`
 - **Port**: 8080
 - **Functionality**:
@@ -91,7 +91,7 @@ The system uses a multi-stage temperature reading process:
 
 Scrape configuration:
 - **Job**: `enviro-plus`
-- **Target**: `192.168.2.187:8080` (Enviropi Pi)
+- **Target**: `<ENVIROPI_IP>:8080` (Enviropi Pi)
 - **Scrape Interval**: 30 seconds
 - **Metrics Path**: `/metrics`
 
@@ -130,9 +130,9 @@ docker-compose logs -f
 
 ## Accessing the Dashboard
 
-- **Grafana UI**: http://pitop.speedport.ip:3001
-- **Prometheus UI**: http://pitop.speedport.ip:9090
-- **Prometheus Metrics**: http://enviropi.speedport.ip:8080/metrics
+- **Grafana UI**: http://<STORAGE_HOSTNAME>:3001
+- **Prometheus UI**: http://<STORAGE_HOSTNAME>:9090
+- **Prometheus Metrics**: http://<ENVIROPI_HOSTNAME>:8080/metrics
 
 ## Calibration Notes
 

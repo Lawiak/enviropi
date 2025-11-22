@@ -4,10 +4,10 @@ After=network.target
 
 [Service]
 Type=simple
-User=lawiak
-WorkingDirectory=/home/lawiak
-ExecStartPre=/bin/bash -c "source /home/lawiak/enviroplus-python/enviroplus_venv/bin/activate"
-ExecStart=/home/lawiak/enviroplus-python/enviroplus_venv/bin/python /home/lawiak/basement_monitor.py
+User=$USER
+WorkingDirectory=/home/$USER
+ExecStartPre=/bin/bash -c "source /home/$USER/enviroplus-python/enviroplus_venv/bin/activate"
+ExecStart=/home/$USER/enviroplus-python/enviroplus_venv/bin/python /home/$USER/basement_monitor.py
 Restart=always
 RestartSec=5
 StandardOutput=journal

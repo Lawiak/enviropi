@@ -195,7 +195,7 @@ Edit `~/pistats/prometheus/prometheus.yml` and verify:
     - targets: ['<ENVIROPI_IP>:8080']
 ```
 
-Replace `<ENVIROPI_IP>` with the actual IP of your Enviropi Pi (e.g., `192.168.2.187`).
+Replace `<ENVIROPI_IP>` with the actual IP of your Enviropi Pi (e.g., `<ENVIROPI_IP>`).
 
 ### 7. Fix Network Issues in Docker Compose
 
@@ -233,7 +233,7 @@ curl http://localhost:3001
 
 ### 10. Configure Grafana
 
-1. Open http://pitop.speedport.ip:3001 in browser
+1. Open http://<STORAGE_HOSTNAME>:3001 in browser
 2. Default login: `admin` / `admin`
 3. Verify datasource is configured:
    - Settings > Datasources
@@ -251,7 +251,7 @@ For Enviropi:
 sudo nano /etc/dhcpcd.conf
 # Add:
 interface wlan0
-static ip_address=192.168.2.187/24
+static ip_address=<ENVIROPI_IP>/24
 static routers=192.168.2.1
 static domain_name_servers=192.168.2.1
 ```
@@ -261,7 +261,7 @@ For Data Storage Pi:
 sudo nano /etc/dhcpcd.conf
 # Add:
 interface eth0
-static ip_address=192.168.2.50/24
+static ip_address=<STORAGE_IP>/24
 static routers=192.168.2.1
 static domain_name_servers=192.168.2.1
 ```
@@ -270,8 +270,8 @@ static domain_name_servers=192.168.2.1
 
 On your local machine's `/etc/hosts`:
 ```
-<ENVIROPI_IP>    enviropi.speedport.ip
-<STORAGE_IP>     pitop.speedport.ip
+<ENVIROPI_IP>    <ENVIROPI_HOSTNAME>
+<STORAGE_IP>     <STORAGE_HOSTNAME>
 ```
 
 Or configure in your router's DHCP/DNS settings.

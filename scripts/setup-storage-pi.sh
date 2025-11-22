@@ -4,7 +4,7 @@
 # Storage Pi Setup Script
 # This script automates the setup of the data storage/Grafana node
 # Run as: ./setup-storage-pi.sh [ENVIROPI_IP] [REPO_PATH]
-# Example: ./setup-storage-pi.sh 192.168.2.187 ~/enviropi-repo
+# Example: ./setup-storage-pi.sh <ENVIROPI_IP> ~/enviropi-repo
 ###############################################################################
 
 set -e  # Exit on error
@@ -16,7 +16,7 @@ YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
 
 # Configuration
-ENVIROPI_IP="${1:-192.168.2.187}"
+ENVIROPI_IP="${1:-<ENVIROPI_IP>}"
 REPO_PATH="${2:-.}"
 WORK_DIR="$HOME/pistats"
 

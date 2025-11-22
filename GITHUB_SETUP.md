@@ -13,13 +13,13 @@ This guide explains how to push the Enviropi project to GitHub.
 
 ## Step 2: Connect Local Repository to GitHub
 
-Replace `YOUR_USERNAME` with your GitHub username:
+Replace `<USERNAME>` with your GitHub username:
 
 ```bash
-cd /Users/lawiak/data/enviropi
+cd /Users/<USERNAME>/data/enviropi
 
 # Add the remote repository
-git remote add origin https://github.com/YOUR_USERNAME/enviropi.git
+git remote add origin https://github.com/<USERNAME>/enviropi.git
 
 # Verify the remote was added
 git remote -v
@@ -27,8 +27,8 @@ git remote -v
 
 Expected output:
 ```
-origin  https://github.com/YOUR_USERNAME/enviropi.git (fetch)
-origin  https://github.com/YOUR_USERNAME/enviropi.git (push)
+origin  https://github.com/<USERNAME>/enviropi.git (fetch)
+origin  https://github.com/<USERNAME>/enviropi.git (push)
 ```
 
 ## Step 3: Push to GitHub
@@ -52,7 +52,7 @@ If you have SSH keys configured with GitHub:
 
 ```bash
 # First, update the remote URL to use SSH
-git remote set-url origin git@github.com:YOUR_USERNAME/enviropi.git
+git remote set-url origin git@github.com:<USERNAME>/enviropi.git
 
 # Then push
 git push -u origin main
@@ -60,7 +60,7 @@ git push -u origin main
 
 ## Step 4: Verify on GitHub
 
-1. Go to https://github.com/YOUR_USERNAME/enviropi
+1. Go to https://github.com/<USERNAME>/enviropi
 2. You should see all files and folders
 3. The README.md should be displayed on the homepage
 4. Check that all scripts are present in the `scripts/` folder
@@ -157,7 +157,7 @@ After pushing to GitHub, to update scripts on your Pis:
 ```bash
 # On Enviropi Pi or Storage Pi
 cd ~
-git clone https://github.com/YOUR_USERNAME/enviropi.git enviropi-repo
+git clone https://github.com/<USERNAME>/enviropi.git enviropi-repo
 cd enviropi-repo
 
 # Run setup script
@@ -225,7 +225,7 @@ git push origin main
 git remote -v
 
 # Update if needed
-git remote set-url origin https://github.com/YOUR_USERNAME/enviropi.git
+git remote set-url origin https://github.com/<USERNAME>/enviropi.git
 ```
 
 ## Additional Resources

@@ -19,4 +19,4 @@ scrape_configs:
     scrape_interval: 30s
     metrics_path: /metrics
     static_configs:
-      - targets: ['192.168.2.187:8080']
+      - targets: ['<ENVIROPI_IP>:8080']  # Replace with Enviropi Pi IP address

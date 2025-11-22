@@ -86,7 +86,7 @@ The Enviropi system is a distributed environmental monitoring solution consistin
 #### Software Stack
 
 **Python Virtual Environment**
-- Location: `/home/lawiak/enviroplus-python/enviroplus_venv/`
+- Location: `/home/<USERNAME>/enviroplus-python/enviroplus_venv/`
 - Python Version: 3.7+
 - Isolated dependencies prevent system conflicts
 
@@ -101,7 +101,7 @@ prometheus_client # Metrics export
 
 **Systemd Services**
 
-Both services run as user `lawiak` for GPIO/I2C access:
+Both services run as user `<USERNAME>` for GPIO/I2C access:
 
 1. **basement-monitor.service**
    - Runs: `basement_monitor.py`
@@ -213,7 +213,7 @@ Standard Raspberry Pi 4/5 with:
 - Allows container-to-container communication via container names
 
 **External Connectivity**
-- Prometheus target for Enviropi: `192.168.2.187:8080`
+- Prometheus target for Enviropi: `<ENVIROPI_IP>:8080`
   - Uses host IP, not container name (cross-host communication)
 - Grafana datasource for Prometheus: `http://prometheus:9090`
   - Uses container name (same network)
@@ -244,7 +244,7 @@ scrape_configs:
     scrape_interval: 30s      # Overridden interval
     metrics_path: /metrics
     static_configs:
-      - targets: ['192.168.2.187:8080']
+      - targets: ['<ENVIROPI_IP>:8080']
 ```
 
 **Metrics Collected**
