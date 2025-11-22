@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Virtual environments
+enviroplus-python/
+
+# Logs
+*.log
+journalctl*.txt
+
+# Local configuration
+.local/
+.config/
+
+# Credentials and secrets
+.ssh/
+.bashrc.backup*
+.gitconfig.backup*
+
+# System files
+.claude/
+.claude.json*
+
+# Temporary files
+temp/
+tmp/
+*.tmp
